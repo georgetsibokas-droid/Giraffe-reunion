@@ -205,7 +205,6 @@
       margin-bottom: 12px;
     }
 
-    /* Κουμπί Μουσικής */
     .music-btn {
       display: inline-flex;
       align-items: center;
@@ -241,16 +240,6 @@
       font-size: 0.95rem;
     }
 
-    /* Κρυφό YouTube player για ήχο */
-    #yt-player-wrap {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
     .reunited-msg {
       display: none;
       font-size: 1.35rem;
@@ -267,9 +256,7 @@
 
   <div class="hearts-bg" id="heartsBg"></div>
 
-  <div id="yt-player-wrap">
-    <div id="ytPlayer"></div>
-  </div>
+  <audio id="bgMusic" src="song.m4a" loop preload="auto"></audio>
 
   <div class="container">
     <h1>Αντίστροφη Μέτρηση <span class="pulse-heart">💗</span></h1>
@@ -313,54 +300,26 @@
     </button>
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // 1. YouTube Player (Ed Sheeran - Perfect)
-    let player;
-    let isPlaying = false;
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('ytPlayer', {
-        height: '1',
-        width: '1',
-        videoId: '2Vv-BfVoq4g',
-        playerVars: {
-          playsinline: 1,
-          loop: 1,
-          playlist: '2Vv-BfVoq4g'
-        },
-        events: {
-          onStateChange: function(event) {
-            const musicBtn = document.getElementById("musicBtn");
-            const musicIcon = document.getElementById("musicIcon");
-            const musicText = document.getElementById("musicText");
-
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              musicBtn.classList.add("playing");
-              musicIcon.textContent = "❚❚";
-              musicText.textContent = "Παίζει το τραγούδι μας...";
-            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-              isPlaying = false;
-              musicBtn.classList.remove("playing");
-              musicIcon.textContent = "▶";
-              musicText.textContent = "Άκουσε το τραγούδι μας";
-            }
-          }
-        }
-      });
-    }
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicText = document.getElementById("musicText");
 
     function toggleMusic() {
-      if (!player || typeof player.playVideo !== 'function') return;
-      if (isPlaying) {
-        player.pauseVideo();
+      if (audio.paused) {
+        audio.play();
+        musicBtn.classList.add("playing");
+        musicIcon.textContent = "❚❚";
+        musicText.textContent = "Παίζει το τραγούδι μας...";
       } else {
-        player.playVideo();
+        audio.pause();
+        musicBtn.classList.remove("playing");
+        musicIcon.textContent = "▶";
+        musicText.textContent = "Άκουσε το τραγούδι μας";
       }
     }
 
-    // 2. Ημερομηνία στόχος: 31 Μαΐου 2027, 00:00:00 (Ώρα Ελλάδας)
     const targetDate = new Date("2027-05-31T00:00:00+03:00").getTime();
 
     function updateCountdown() {
@@ -387,7 +346,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 3. Τυχαία αλλά σταθερή φωτογραφία για την τρέχουσα ημέρα
     async function loadDailyPhoto() {
       try {
         const response = await fetch(`photos.json?v=${new Date().toDateString()}`);
@@ -414,7 +372,6 @@
 
     loadDailyPhoto();
 
-    // 4. Δημιουργία αιωρούμενων καρδουλών
     function createHearts() {
       const container = document.getElementById("heartsBg");
       const symbols = ["❤️", "💕", "💗", "💖", "🌸", "💜"];
