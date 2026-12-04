@@ -14,7 +14,6 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #ffd6e0 0%, #ffeef2 48%, #f3d9ff 100%);
-      /* Πιο διάφανη κάρτα (0.48) για να φαίνονται οι καρδούλες από πίσω */
       --card-bg: rgba(255, 255, 255, 0.48);
       --primary: #e63963;
       --secondary: #ff758f;
@@ -41,7 +40,6 @@
       position: relative;
     }
 
-    /* Αιωρούμενες καρδούλες στο φόντο */
     .hearts-bg {
       position: fixed;
       top: 0;
@@ -77,7 +75,6 @@
       }
     }
 
-    /* Κεντρική Κάρτα (Glassmorphism) */
     .container {
       position: relative;
       z-index: 1;
@@ -86,7 +83,7 @@
       -webkit-backdrop-filter: blur(6px);
       border: 1.5px solid rgba(255, 255, 255, 0.75);
       border-radius: 26px;
-      padding: 20px 18px;
+      padding: 18px 18px;
       max-width: 410px;
       width: 100%;
       text-align: center;
@@ -119,16 +116,15 @@
     .subtitle {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 700;
     }
 
-    /* Χρονόμετρο */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .time-box {
@@ -156,7 +152,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Κορνίζα Polaroid για τη φωτογραφία */
     .polaroid {
       background: rgba(255, 255, 255, 0.92);
       padding: 10px 10px 12px 10px;
@@ -207,6 +202,53 @@
       font-weight: 700;
       color: var(--text-dark);
       opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    /* Κουμπί Μουσικής */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(230, 57, 99, 0.25);
+      color: var(--primary);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(230, 57, 99, 0.1);
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-btn:active {
+      transform: scale(0.96);
+    }
+
+    .music-btn.playing {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px rgba(230, 57, 99, 0.3);
+    }
+
+    .music-icon {
+      display: inline-block;
+      font-size: 0.95rem;
+    }
+
+    /* Κρυφό YouTube player για ήχο */
+    #yt-player-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
 
     .reunited-msg {
@@ -224,6 +266,10 @@
 <body>
 
   <div class="hearts-bg" id="heartsBg"></div>
+
+  <div id="yt-player-wrap">
+    <div id="ytPlayer"></div>
+  </div>
 
   <div class="container">
     <h1>Αντίστροφη Μέτρηση <span class="pulse-heart">💗</span></h1>
@@ -260,10 +306,61 @@
     </div>
 
     <p class="footer-note">Κάθε μέρα κι ένα βήμα πιο κοντά σου μαμουδάκι μου 💎</p>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+      <span class="music-icon" id="musicIcon">▶</span>
+      <span id="musicText">Άκουσε το τραγούδι μας</span>
+    </button>
   </div>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // 1. Ημερομηνία στόχος: 31 Μαΐου 2027, 00:00:00 (Ώρα Ελλάδας)
+    // 1. YouTube Player (Ed Sheeran - Perfect)
+    let player;
+    let isPlaying = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytPlayer', {
+        height: '1',
+        width: '1',
+        videoId: '2Vv-BfVoq4g',
+        playerVars: {
+          playsinline: 1,
+          loop: 1,
+          playlist: '2Vv-BfVoq4g'
+        },
+        events: {
+          onStateChange: function(event) {
+            const musicBtn = document.getElementById("musicBtn");
+            const musicIcon = document.getElementById("musicIcon");
+            const musicText = document.getElementById("musicText");
+
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicBtn.classList.add("playing");
+              musicIcon.textContent = "❚❚";
+              musicText.textContent = "Παίζει το τραγούδι μας...";
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              musicBtn.classList.remove("playing");
+              musicIcon.textContent = "▶";
+              musicText.textContent = "Άκουσε το τραγούδι μας";
+            }
+          }
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+
+    // 2. Ημερομηνία στόχος: 31 Μαΐου 2027, 00:00:00 (Ώρα Ελλάδας)
     const targetDate = new Date("2027-05-31T00:00:00+03:00").getTime();
 
     function updateCountdown() {
@@ -290,7 +387,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 2. Τυχαία αλλά σταθερή φωτογραφία για την τρέχουσα ημέρα
+    // 3. Τυχαία αλλά σταθερή φωτογραφία για την τρέχουσα ημέρα
     async function loadDailyPhoto() {
       try {
         const response = await fetch(`photos.json?v=${new Date().toDateString()}`);
@@ -317,7 +414,7 @@
 
     loadDailyPhoto();
 
-    // 3. Δημιουργία αιωρούμενων καρδουλών (28 για πιο γεμάτο εφέ πίσω από την κάρτα)
+    // 4. Δημιουργία αιωρούμενων καρδουλών
     function createHearts() {
       const container = document.getElementById("heartsBg");
       const symbols = ["❤️", "💕", "💗", "💖", "🌸", "💜"];
