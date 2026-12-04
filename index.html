@@ -6,15 +6,16 @@
   <title>Σε αγαπάω ζωή μου 💎❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #ffe6eb 0%, #fff0f5 50%, #f8e8ff 100%);
-      --card-bg: rgba(255, 255, 255, 0.85);
+      --bg-gradient: linear-gradient(135deg, #ffd6e0 0%, #ffeef2 48%, #f3d9ff 100%);
+      /* Πιο διάφανη κάρτα (0.48) για να φαίνονται οι καρδούλες από πίσω */
+      --card-bg: rgba(255, 255, 255, 0.48);
       --primary: #e63963;
       --secondary: #ff758f;
       --text-dark: #4a2c36;
-      --text-muted: #8c6270;
+      --text-muted: #7a5260;
     }
 
     * {
@@ -27,11 +28,11 @@
       font-family: 'Nunito', sans-serif;
       background: var(--bg-gradient);
       color: var(--text-dark);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 14px;
       overflow-x: hidden;
       position: relative;
     }
@@ -51,7 +52,6 @@
     .floating-heart {
       position: absolute;
       bottom: -50px;
-      color: rgba(230, 57, 99, 0.22);
       animation: floatUp linear infinite;
       user-select: none;
     }
@@ -62,88 +62,105 @@
         opacity: 0;
       }
       15% {
-        opacity: 1;
+        opacity: 0.85;
       }
       85% {
-        opacity: 0.8;
+        opacity: 0.75;
       }
       100% {
-        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        transform: translateY(-110vh) rotate(360deg) scale(1.15);
         opacity: 0;
       }
     }
 
-    /* Κεντρική Κάρτα */
+    /* Κεντρική Κάρτα (Glassmorphism) */
     .container {
       position: relative;
       z-index: 1;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
-      padding: 28px 22px;
-      max-width: 440px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 26px;
+      padding: 20px 18px;
+      max-width: 410px;
       width: 100%;
       text-align: center;
       box-shadow: 0 18px 40px rgba(230, 57, 99, 0.14);
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pulse-heart {
+      display: inline-block;
+      animation: heartbeat 1.4s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 22px;
-      font-weight: 600;
+      margin-bottom: 16px;
+      font-weight: 700;
     }
 
     /* Χρονόμετρο */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 26px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .time-box {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 6px;
-      box-shadow: 0 6px 16px rgba(230, 57, 99, 0.08);
-      border: 1px solid #ffe0e7;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 15px;
+      padding: 10px 4px;
+      box-shadow: 0 6px 14px rgba(230, 57, 99, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.95);
     }
 
     .time-box span {
       display: block;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
 
     .time-box small {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     /* Κορνίζα Polaroid για τη φωτογραφία */
     .polaroid {
-      background: #ffffff;
-      padding: 12px 12px 18px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 10px 10px 12px 10px;
       border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(74, 44, 54, 0.12);
-      transform: rotate(-1.2deg);
+      box-shadow: 0 10px 24px rgba(74, 44, 54, 0.12);
+      transform: rotate(-1deg);
       transition: transform 0.3s ease;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .polaroid:hover {
@@ -152,7 +169,7 @@
 
     .photo-wrapper {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 5 / 6;
       border-radius: 10px;
       overflow: hidden;
       background: #fce8ed;
@@ -175,27 +192,28 @@
     }
 
     .caption {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
+      font-family: 'Marck Script', cursive;
+      font-size: 1.35rem;
       color: var(--text-dark);
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .footer-note {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      opacity: 0.85;
     }
 
     .reunited-msg {
       display: none;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--primary);
-      padding: 16px;
-      background: #fff0f4;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
   </style>
 </head>
@@ -204,8 +222,8 @@
   <div class="hearts-bg" id="heartsBg"></div>
 
   <div class="container">
-    <h1>Αντίστροφη Μέτρηση 💗</h1>
-    <p class="subtitle">31 Μαΐου • Για πάντα μαζί ζωή μου</p>
+    <h1>Αντίστροφη Μέτρηση <span class="pulse-heart">💗</span></h1>
+    <p class="subtitle">31 Μαΐου • Για πάντα μαζί μικρή μου</p>
 
     <div class="reunited-msg" id="reunitedMsg">
       Επιτέλους μαζί! 💖🎉
@@ -237,7 +255,7 @@
       <div class="caption">Η ανάμνησή μας για σήμερα ⭐️</div>
     </div>
 
-    <p class="footer-note">Κάθε μέρα κι ένα βήμα πιο κοντά σου μαμουδάκι μου💎</p>
+    <p class="footer-note">Κάθε μέρα κι ένα βήμα πιο κοντά σου μαμουδάκι μου 💎</p>
   </div>
 
   <script>
@@ -271,20 +289,17 @@
     // 2. Τυχαία αλλά σταθερή φωτογραφία για την τρέχουσα ημέρα
     async function loadDailyPhoto() {
       try {
-        // Προσθήκη timestamp για να μην κρατάει παλιά λίστα στην cache ο browser
         const response = await fetch(`photos.json?v=${new Date().toDateString()}`);
         const photos = await response.json();
 
         if (!photos || photos.length === 0) return;
 
-        // Υπολογισμός μοναδικού αριθμού για τη σημερινή ημερομηνία (YYYY-MM-DD)
         const today = new Date();
         const dateSeed =
           today.getFullYear() * 10000 +
           (today.getMonth() + 1) * 100 +
           today.getDate();
 
-        // Απλό hash ώστε να μην πηγαίνουν σειριακά (1, 2, 3) αλλά τυχαία
         const hash = Math.abs(Math.sin(dateSeed) * 10000);
         const index = Math.floor(hash) % photos.length;
 
@@ -298,18 +313,18 @@
 
     loadDailyPhoto();
 
-    // 3. Δημιουργία αιωρούμενων καρδουλών
+    // 3. Δημιουργία αιωρούμενων καρδουλών (28 για πιο γεμάτο εφέ πίσω από την κάρτα)
     function createHearts() {
       const container = document.getElementById("heartsBg");
-      const symbols = ["❤️", "💕", "💗", "💖", "🌸"];
-      for (let i = 0; i < 18; i++) {
+      const symbols = ["❤️", "💕", "💗", "💖", "🌸", "💜"];
+      for (let i = 0; i < 28; i++) {
         const heart = document.createElement("div");
         heart.classList.add("floating-heart");
         heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
         heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = Math.random() * 16 + 14 + "px";
-        heart.style.animationDuration = Math.random() * 7 + 7 + "s";
-        heart.style.animationDelay = Math.random() * 8 + "s";
+        heart.style.fontSize = Math.random() * 16 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 6 + 6 + "s";
+        heart.style.animationDelay = Math.random() * 7 + "s";
         container.appendChild(heart);
       }
     }
