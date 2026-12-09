@@ -129,7 +129,7 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
     </div>
   </div>
 </div>
-
+  
 <script>
 /* ---------- Μουσική ---------- */
 const audio=document.getElementById("bgMusic"),musicCard=document.getElementById("musicCard"),playIcon=document.getElementById("playIcon"),
@@ -278,6 +278,13 @@ loadDailyPuzzle();
     c.appendChild(h);
   }
 })();
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible")return;
+  const n=new Date();
+  if(`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`!==dayKey)location.reload();
+});
+  
 </script>
 </body>
 </html>
