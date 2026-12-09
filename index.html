@@ -40,9 +40,9 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 .polaroid.solved::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:shine 1.4s .3s ease forwards;pointer-events:none}
 @keyframes shine{to{transform:translateX(120%)}}
 .puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#fce8ed;position:relative;transition:gap .5s ease}
-.puzzle.solved{gap:0}
+.puzzle.solved{gap:0;background-size:cover;background-position:center}
 .tile{background-size:300% 300%;background-color:#fce8ed;cursor:pointer;border-radius:4px;transition:transform .2s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
-.puzzle.solved .tile{border-radius:0;cursor:default}
+.puzzle.solved .tile{opacity:0;pointer-events:none;transition:opacity .4s}
 .tile.sel{transform:scale(.9);box-shadow:0 0 0 3px var(--primary);z-index:2}
 .tile.swap{animation:swap .35s ease}
 @keyframes swap{0%{transform:scale(.85);opacity:.5}100%{transform:scale(1);opacity:1}}
@@ -106,7 +106,7 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 
   <div class="toolbar">
     <span id="moves">Κινήσεις: 0</span>
-    <button class="hint-btn" id="hintBtn">👀 Μια ματιά</button>
+    <button class="hint-btn" id="hintBtn">sneaky pic🙈</button>
   </div>
 
   <p class="footer-note">Κάθε μέρα κι ένα βήμα πιο κοντά σου μαμουδάκι μου 💎</p>
@@ -233,10 +233,10 @@ function tap(pos){
 
 function win(instant){
   solved=true;
+  puzzleEl.style.backgroundImage=`url("${imgUrl}")`;
   puzzleEl.classList.add("solved");
   captionEl.textContent="Η ανάμνησή μας για σήμερα ⭐️";
-  hintBtn.style.display="none";
-  movesEl.textContent=instant?"Ξεκλείδωτο ✅":`Το έλυσες σε ${moves} κινήσεις 🎉`;
+  document.querySelector(".toolbar").style.display="none";
   if(!instant){polaroid.classList.add("solved");confetti();localStorage.setItem(SOLVED_KEY,"1")}
 }
 
