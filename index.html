@@ -129,7 +129,7 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
     </div>
   </div>
 </div>
-  
+
 <script>
 /* ---------- Μουσική ---------- */
 const audio=document.getElementById("bgMusic"),musicCard=document.getElementById("musicCard"),playIcon=document.getElementById("playIcon"),
@@ -233,6 +233,7 @@ function tap(pos){
 
 function win(instant){
   solved=true;
+  if(!instant)notify(`🧩 Έλυσε το παζλ σε ${moves} κινήσεις! 🎉`);
   puzzleEl.style.backgroundImage=`url("${imgUrl}")`;
   puzzleEl.classList.add("solved");
   captionEl.textContent="Η ανάμνησή μας για σήμερα ⭐️";
@@ -279,12 +280,20 @@ loadDailyPuzzle();
   }
 })();
 
+/* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
+const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
+function notify(msg){try{fetch(NTFY,{method:"POST",body:msg,keepalive:true})}catch(e){}}
+if(!localStorage.getItem("opened-"+dayKey)){
+  localStorage.setItem("opened-"+dayKey,"1");
+  notify("💗 Μπήκε στη σελίδα σήμερα!");
+}
+
+/* ---------- Αλλαγή μέρας ---------- */
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState!=="visible")return;
   const n=new Date();
   if(`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`!==dayKey)location.reload();
 });
-  
 </script>
 </body>
 </html>
