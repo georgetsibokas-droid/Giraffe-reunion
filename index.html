@@ -283,10 +283,17 @@ loadDailyPuzzle();
 /* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
 const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
 function notify(msg){try{fetch(NTFY,{method:"POST",body:msg,keepalive:true})}catch(e){}}
-if(!localStorage.getItem("opened-"+dayKey)){
-  localStorage.setItem("opened-"+dayKey,"1");
-  notify("💗 Μπήκε στη σελίδα σήμερα!");
+let lastPing=0;
+function pingOpen(){
+  if(Date.now()-lastPing<60000)return;
+  lastPing=Date.now();
+  const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
+  notify(`💗 Μπήκε στη σελίδα (${t})`);
 }
+pingOpen();
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible")pingOpen();
+});
 
 /* ---------- Αλλαγή μέρας ---------- */
 document.addEventListener("visibilitychange",()=>{
