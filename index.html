@@ -138,12 +138,15 @@ const playSVG='<path d="M8 5v14l11-7z"/>',pauseSVG='<path d="M6 19h4V5H6v14zm8-1
 const fmt=s=>isNaN(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 
   
- function toggleMusic(){
+function toggleMusic(){
   if(audio.paused){
     audio.play();
     musicCard.classList.add("playing");playIcon.innerHTML=pauseSVG;
-    const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
-    notify(`🎵 Πάτησε play στο τραγούδι μας (${t})`);
+    if(!localStorage.getItem("played-"+dayKey)){
+      localStorage.setItem("played-"+dayKey,"1");
+      const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
+      notify(`🎵 Πάτησε play στο τραγούδι μας (${t})`);
+    }
   }else{
     audio.pause();musicCard.classList.remove("playing");playIcon.innerHTML=playSVG;
   }
