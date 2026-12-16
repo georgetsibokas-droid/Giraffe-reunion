@@ -323,12 +323,13 @@ const PENALTY_DAYS=["2026-12-16"];
   document.head.appendChild(st);
   const el=document.createElement("div");el.id="pen";
   el.innerHTML=`<div class="txt"><h2 id="pt">Ααα τώρα θυμήθηκες ότι υπάρχω; 😒 Άργησες σήμερα, θα πρέπει να το πληρώσεις! 🙈</h2><p id="pp">Πες μου πόσο με αγαπάς τουλάχιστον για να το ξεχάσω 💗 (σύρε την καρδούλα)</p></div>
-<svg id="psvg"><path id="ppath" fill="none" stroke="rgba(230,57,99,.22)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path id="pfill" fill="none" stroke="#e63963" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<svg id="psvg"><path id="ppath" fill="none" stroke="rgba(230,57,99,.22)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path id="pfill" fill="none" stroke="#e63963" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="ph"><circle r="40" fill="transparent"/><circle r="23" fill="#fff" stroke="#e63963" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central" font-size="22">💗</text></g></svg>`;
   document.body.appendChild(el);
   const $=id=>el.querySelector("#"+id),path=$("ppath"),fill=$("pfill"),h=$("ph"),svg=$("psvg"),pt=$("pt"),pp=$("pp");
   const W=innerWidth,H=innerHeight;
-  const P=[[.12,.26],[.88,.26],[.12,.33],[.88,.40],[.12,.47],[.88,.54],[.12,.61],[.88,.68],[.12,.75],[.88,.82],[.5,.9]].map(a=>[a[0]*W,a[1]*H]);
+  const P0=[];for(let i=0;i<13;i++)P0.push([i%2?.88:.12,.24+i*.052]);P0.push([.5,.9]);
+  const P=P0.map(a=>[a[0]*W,a[1]*H]);
   const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   path.setAttribute("d",d);fill.setAttribute("d",d);
@@ -370,14 +371,19 @@ const PENALTY_DAYS=["2026-12-16"];
       const t=Math.min(s,hi),q=path.getPointAtLength(t),dd=Math.hypot(q.x-x,q.y-y);
       if(dd<bd){bd=dd;best=t}
     }
-    if(bd<26){cur=Math.max(cur,best);draw();progress()}
-    else if(bd>50&&cur>0&&cur<L-60){
+    if(bd<24){cur=Math.max(cur,best);draw();progress()}
+    else if(bd>36&&cur>0&&cur<L-60){
       cur=0;drag=false;draw();
       pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
     }
   });
-  addEventListener("pointerup",()=>{drag=false});
-  addEventListener("pointercancel",()=>{drag=false});
+  function release(){
+    if(!drag||done)return;
+    drag=false;
+    if(started&&cur>0&&cur<L-60){cur=0;draw();pp.textContent="Σήκωσες το δάχτυλο! Ξανά από την αρχή 🙈"}
+  }
+  addEventListener("pointerup",release);
+  addEventListener("pointercancel",release);
   function progress(){
     const k=cur/L;
     if(k>.5&&k<.8)pp.textContent="Είσαι στα μισά, μην τα παρατάς 🫠 😂";
