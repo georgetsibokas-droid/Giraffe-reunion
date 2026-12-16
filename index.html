@@ -400,10 +400,10 @@ const PENALTY_DAYS=["2026-12-16"];
     const c=document.createElement("div");
     c.style.cssText="font-size:2.4rem;font-weight:800;color:#e63963;margin-top:8px";
     pp.parentNode.appendChild(c);
-    let n=7;c.textContent=n;
+    let n=5;c.textContent=n;
     const iv=setInterval(()=>{
       n--;
-      if(n===4)confetti();
+      if(n===3)confetti();
       if(n>0){c.textContent=n;return}
       clearInterval(iv);
       el.classList.add("out");setTimeout(()=>el.remove(),1000);
