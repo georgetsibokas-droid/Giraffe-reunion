@@ -328,7 +328,7 @@ const PENALTY_DAYS=["2026-12-16"];
   document.body.appendChild(el);
   const $=id=>el.querySelector("#"+id),path=$("ppath"),fill=$("pfill"),h=$("ph"),svg=$("psvg"),pt=$("pt"),pp=$("pp");
   const W=innerWidth,H=innerHeight;
-  const P0=[];for(let i=0;i<13;i++)P0.push([i%2?.88:.12,.24+i*.052]);P0.push([.5,.9]);
+  const P0=[];for(let i=0;i<11;i++)P0.push([i%2?.88:.12,.24+i*.062]);P0.push([.5,.9]);
   const P=P0.map(a=>[a[0]*W,a[1]*H]);
   const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -365,13 +365,17 @@ const PENALTY_DAYS=["2026-12-16"];
     const xy=pos(e),x=xy[0],y=xy[1];
     const end=path.getPointAtLength(L);
     if(cur>L-120&&Math.hypot(end.x-x,end.y-y)<60){cur=L;draw();progress();return}
-    let best=cur,bd=1e9;
-    const lo=Math.max(0,cur-L*.02),hi=Math.min(vis,cur+L*.1),step=L/400;
-    for(let s=lo;s<hi+step;s+=step){
-      const t=Math.min(s,hi),q=path.getPointAtLength(t),dd=Math.hypot(q.x-x,q.y-y);
-      if(dd<bd){bd=dd;best=t}
+    let moved=false,bd=1e9;
+    for(let k=0;k<4;k++){
+      let best=cur;bd=1e9;
+      const lo=Math.max(0,cur-20),hi=Math.min(vis,cur+70);
+      for(let t0=lo;t0<hi+3;t0+=3){
+        const t=Math.min(t0,hi),q=path.getPointAtLength(t),dd=Math.hypot(q.x-x,q.y-y);
+        if(dd<bd){bd=dd;best=t}
+      }
+      if(bd<24&&best>cur+1){cur=best;moved=true}else break;
     }
-    if(bd<24){cur=Math.max(cur,best);draw();progress()}
+    if(moved){draw();progress()}
     else if(bd>36&&cur>0&&cur<L-60){
       cur=0;drag=false;draw();
       pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
