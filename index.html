@@ -136,7 +136,6 @@ const audio=document.getElementById("bgMusic"),musicCard=document.getElementById
 progressBar=document.getElementById("progressBar"),currentTimeEl=document.getElementById("currentTime"),durationTimeEl=document.getElementById("durationTime");
 const playSVG='<path d="M8 5v14l11-7z"/>',pauseSVG='<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
 const fmt=s=>isNaN(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
-
 function toggleMusic(){
   if(audio.paused){
     audio.play();
@@ -150,7 +149,6 @@ function toggleMusic(){
     audio.pause();musicCard.classList.remove("playing");playIcon.innerHTML=playSVG;
   }
 }
-
 audio.addEventListener("loadedmetadata",()=>durationTimeEl.textContent=fmt(audio.duration));
 audio.addEventListener("timeupdate",()=>{
   if(!audio.duration)return;
@@ -292,6 +290,7 @@ loadDailyPuzzle();
 })();
 
 /* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
+// Άλλαξε το όνομα στο τέλος με το δικό σου μυστικό θέμα
 const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
 function notify(msg){try{fetch(NTFY,{method:"POST",body:msg,keepalive:true})}catch(e){}}
 let lastPing=0;
@@ -305,6 +304,94 @@ pingOpen();
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible")pingOpen();
 });
+
+/* ---------- Αγγαρεία «άργησες» ---------- */
+// Ημέρες που εμφανίζεται (όπως τη βλέπει το κινητό της, ΧΩΡΙΣ μηδενικό μπροστά: 2026-12-5).
+// Για να την κλείσεις τελείως: const PENALTY_DAYS=[];
+const PENALTY_DAYS=["2026-12-16"];
+(function(){
+  const doneKey="penalty-"+dayKey,test=location.search.includes("penalty");
+  if(!test&&(!PENALTY_DAYS.includes(dayKey)||localStorage.getItem(doneKey)))return;
+  const st=document.createElement("style");
+  st.textContent=`#pen{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#ffd6e0,#f3d9ff);touch-action:none;transition:opacity .9s;font-family:'Nunito',sans-serif;color:#4a2c36;text-align:center}
+#pen.out{opacity:0;pointer-events:none}
+#pen .txt{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;padding:0 18px;pointer-events:none}
+#pen h2{font-size:1.1rem;font-weight:800;color:#e63963;line-height:1.25}
+#pen p{font-size:.88rem;font-weight:700;margin-top:8px}
+#pen svg{position:absolute;inset:0;width:100%;height:100%}
+#pen #ph{cursor:grab}`;
+  document.head.appendChild(st);
+  const el=document.createElement("div");el.id="pen";
+  el.innerHTML=`<div class="txt"><h2 id="pt">Ααα τώρα θυμήθηκες ότι υπάρχω; 😒 Άργησες σήμερα, θα πρέπει να το πληρώσεις! 🙈</h2><p id="pp">Πες μου πόσο με αγαπάς τουλάχιστον για να το ξεχάσω 💗 (σύρε την καρδούλα)</p></div>
+<svg id="psvg"><path id="ppath" fill="none" stroke="rgba(230,57,99,.22)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path id="pfill" fill="none" stroke="#e63963" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="ph"><circle r="40" fill="transparent"/><circle r="23" fill="#fff" stroke="#e63963" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central" font-size="22">💗</text></g></svg>`;
+  document.body.appendChild(el);
+  const $=id=>el.querySelector("#"+id),path=$("ppath"),fill=$("pfill"),h=$("ph"),svg=$("psvg"),pt=$("pt"),pp=$("pp");
+  const W=innerWidth,H=innerHeight;
+  const P=[[.12,.28],[.88,.28],[.12,.37],[.88,.46],[.12,.55],[.88,.64],[.12,.73],[.88,.82],[.5,.91]].map(a=>[a[0]*W,a[1]*H]);
+  const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  path.setAttribute("d",d);fill.setAttribute("d",d);
+  const L=path.getTotalLength();
+  let vis=Math.min(W*.22,L*.12),cur=0,started=false,drag=false,done=false;
+  function draw(){
+    path.style.strokeDasharray=`${vis} ${L*2}`;
+    fill.style.strokeDasharray=`${cur} ${L*2}`;
+    const q=path.getPointAtLength(cur);
+    h.setAttribute("transform",`translate(${q.x},${q.y})`);
+  }
+  draw();
+  // Η μπάρα «μεγαλώνει» μόλις αρχίσει να τη σέρνει
+  function grow(){
+    const t0=performance.now(),v0=vis;
+    (function f(t){
+      const k=Math.min(1,(t-t0)/1000);
+      vis=v0+(L-v0)*(1-Math.pow(1-k,3));
+      draw();
+      if(k<1)requestAnimationFrame(f);
+    })(t0);
+  }
+  function pos(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+  h.addEventListener("pointerdown",e=>{
+    e.preventDefault();drag=true;
+    if(!started){
+      started=true;grow();
+      pp.textContent="Χαχα, δεν είπα ότι θα είναι εύκολο 🙈 Συνέχισε...";
+    }
+  });
+  addEventListener("pointermove",e=>{
+    if(!drag||done)return;
+    const xy=pos(e),x=xy[0],y=xy[1];
+    let best=cur,bd=1e9;
+    const lo=Math.max(0,cur-L*.02),hi=Math.min(vis,cur+L*.1),step=L/400;
+    for(let s=lo;s<=hi;s+=step){
+      const q=path.getPointAtLength(s),dd=Math.hypot(q.x-x,q.y-y);
+      if(dd<bd){bd=dd;best=s}
+    }
+    if(bd<55){cur=Math.max(cur,best);draw();progress()}
+    else if(bd>110&&cur>0){
+      cur=0;drag=false;draw();
+      pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
+    }
+  });
+  addEventListener("pointerup",()=>{drag=false});
+  addEventListener("pointercancel",()=>{drag=false});
+  function progress(){
+    const k=cur/L;
+    if(k>.5&&k<.8)pp.textContent="Μισό είσαι... μην τα παρατάς 😏";
+    else if(k>=.8&&k<.98)pp.textContent="Σχεδόν... 🥹";
+    if(cur>=L-6)finish();
+  }
+  function finish(){
+    done=true;cur=L;draw();
+    localStorage.setItem(doneKey,"1");
+    notify("🙈 Έκανε την αγγαρεία! Η συγγνώμη έγινε δεκτή 💗");
+    pt.textContent="Καλά μαμουδάκι μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️";
+    pp.textContent="Ορίστε η ανάμνησή μας 💎";
+    confetti();
+    setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),1000)},3200);
+  }
+})();
 
 /* ---------- Αλλαγή μέρας ---------- */
 document.addEventListener("visibilitychange",()=>{
