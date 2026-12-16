@@ -319,7 +319,15 @@ const PENALTY_DAYS=["2026-12-16"];
 #pen h2{font-size:1.1rem;font-weight:800;color:#e63963;line-height:1.25}
 #pen p{font-size:.88rem;font-weight:700;margin-top:8px}
 #pen svg{position:absolute;inset:0;width:100%;height:100%}
-#pen #ph{cursor:grab}`;
+#pen #ph{cursor:grab}
+#penok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;animation:penin .5s forwards}
+@keyframes penin{to{opacity:1}}
+#penok .card{background:rgba(255,255,255,.96);border-radius:26px;padding:26px 22px;max-width:340px;width:100%;box-shadow:0 18px 40px rgba(230,57,99,.28);transform:scale(.9);animation:penpop .5s .1s forwards}
+@keyframes penpop{to{transform:scale(1)}}
+#penok .m1{font-size:1.2rem;font-weight:800;color:#e63963;line-height:1.3}
+#penok .m2{font-size:1rem;font-weight:700;margin-top:10px}
+#penok .cd{font-size:2.8rem;font-weight:800;color:#e63963;margin-top:12px;font-variant-numeric:tabular-nums}
+.confetti{z-index:200!important}`;
   document.head.appendChild(st);
   const el=document.createElement("div");el.id="pen";
   el.innerHTML=`<div class="txt"><h2 id="pt">Ααα τώρα θυμήθηκες ότι υπάρχω; 😒 Άργησες σήμερα, θα πρέπει να το πληρώσεις! 🙈</h2><p id="pp">Πες μου πόσο με αγαπάς τουλάχιστον για να το ξεχάσω 💗 (σύρε την καρδούλα)</p></div>
@@ -373,19 +381,15 @@ const PENALTY_DAYS=["2026-12-16"];
         const t=Math.min(t0,hi),q=path.getPointAtLength(t),dd=Math.hypot(q.x-x,q.y-y);
         if(dd<bd){bd=dd;best=t}
       }
-      if(bd<24&&best>cur+1){cur=best;moved=true}else break;
+      if(bd<28&&best>cur+1){cur=best;moved=true}else break;
     }
     if(moved){draw();progress()}
-    else if(bd>36&&cur>0&&cur<L-60){
+    else if(bd>45&&cur>0&&cur<L-60){
       cur=0;drag=false;draw();
       pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
     }
   });
-  function release(){
-    if(!drag||done)return;
-    drag=false;
-    if(started&&cur>0&&cur<L-60){cur=0;draw();pp.textContent="Σήκωσες το δάχτυλο! Ξανά από την αρχή 🙈"}
-  }
+  function release(){drag=false}
   addEventListener("pointerup",release);
   addEventListener("pointercancel",release);
   function progress(){
@@ -398,13 +402,12 @@ const PENALTY_DAYS=["2026-12-16"];
     done=true;cur=L;draw();
     localStorage.setItem(doneKey,"1");
     notify("🙈 Έκανε την αγγαρεία! Η συγγνώμη έγινε δεκτή 💗");
-    pt.textContent="Καλά μαμουδάκι μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️";
-    pp.textContent="Ορίστε η ανάμνησή μας 💎";
+    const ok=document.createElement("div");ok.id="penok";
+    ok.innerHTML=`<div class="card"><div class="m1">Καλά μαμουδάκι μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️</div><div class="m2">Ορίστε η ανάμνησή μας 💎</div><div class="cd">6</div></div>`;
+    el.appendChild(ok);
     confetti();
-    const c=document.createElement("div");
-    c.style.cssText="font-size:2.4rem;font-weight:800;color:#e63963;margin-top:8px";
-    pp.parentNode.appendChild(c);
-    let n=5;c.textContent=n;
+    const c=ok.querySelector(".cd");
+    let n=6;
     const iv=setInterval(()=>{
       n--;
       if(n===3)confetti();
