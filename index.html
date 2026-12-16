@@ -356,7 +356,7 @@ const PENALTY_DAYS=["2026-12-16"];
     e.preventDefault();drag=true;
     if(!started){
       started=true;grow();
-      pp.textContent="Χαχα, δεν είπα ότι θα είναι εύκολο 🙈 Συνέχισε...";
+      pp.textContent="Χαχα, δεν είπα ότι θα είναι εύκολο 🙈 Συνέχισεεεε";
     }
   });
   addEventListener("pointermove",e=>{
@@ -378,7 +378,7 @@ const PENALTY_DAYS=["2026-12-16"];
   addEventListener("pointercancel",()=>{drag=false});
   function progress(){
     const k=cur/L;
-    if(k>.5&&k<.8)pp.textContent="Μισό είσαι... μην τα παρατάς 😏";
+    if(k>.5&&k<.8)pp.textContent="Είσαι στα μισά, μην τα παρατάς 🫠 😂";
     else if(k>=.8&&k<.98)pp.textContent="Σχεδόν... 🥹";
     if(cur>=L-6)finish();
   }
