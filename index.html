@@ -328,7 +328,7 @@ const PENALTY_DAYS=["2026-12-16"];
   document.body.appendChild(el);
   const $=id=>el.querySelector("#"+id),path=$("ppath"),fill=$("pfill"),h=$("ph"),svg=$("psvg"),pt=$("pt"),pp=$("pp");
   const W=innerWidth,H=innerHeight;
-  const P=[[.12,.28],[.88,.28],[.12,.37],[.88,.46],[.12,.55],[.88,.64],[.12,.73],[.88,.82],[.5,.91]].map(a=>[a[0]*W,a[1]*H]);
+  const P=[[.12,.26],[.88,.26],[.12,.33],[.88,.40],[.12,.47],[.88,.54],[.12,.61],[.88,.68],[.12,.75],[.88,.82],[.5,.9]].map(a=>[a[0]*W,a[1]*H]);
   const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   path.setAttribute("d",d);fill.setAttribute("d",d);
@@ -368,8 +368,8 @@ const PENALTY_DAYS=["2026-12-16"];
       const q=path.getPointAtLength(s),dd=Math.hypot(q.x-x,q.y-y);
       if(dd<bd){bd=dd;best=s}
     }
-    if(bd<55){cur=Math.max(cur,best);draw();progress()}
-    else if(bd>110&&cur>0){
+    if(bd<26){cur=Math.max(cur,best);draw();progress()}
+    else if(bd>60&&cur>0){
       cur=0;drag=false;draw();
       pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
     }
@@ -389,7 +389,17 @@ const PENALTY_DAYS=["2026-12-16"];
     pt.textContent="Καλά μαμουδάκι μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️";
     pp.textContent="Ορίστε η ανάμνησή μας 💎";
     confetti();
-    setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),1000)},3200);
+    const c=document.createElement("div");
+    c.style.cssText="font-size:2.4rem;font-weight:800;color:#e63963;margin-top:8px";
+    pp.parentNode.appendChild(c);
+    let n=7;c.textContent=n;
+    const iv=setInterval(()=>{
+      n--;
+      if(n===4)confetti();
+      if(n>0){c.textContent=n;return}
+      clearInterval(iv);
+      el.classList.add("out");setTimeout(()=>el.remove(),1000);
+    },1000);
   }
 })();
 
