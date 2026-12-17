@@ -305,7 +305,11 @@ function sendVia(kind,msg){
 function notify(msg){
   if(location.search.includes("debug")){
     ["A","B","C","D","E"].forEach(k=>sendVia(k,"["+k+"] "+msg));
-    alert("Έστειλα 5 δοκιμές (A, B, C, D, E). Δες στο ntfy ποιες ήρθαν.");
+    const ok=r=>r.status+"",bad=e=>"σφάλμα: "+e;
+    Promise.all([
+      fetch("https://ntfy.sh/v1/health").then(ok,bad),
+      fetch("https://httpbin.org/get").then(ok,bad)
+    ]).then(a=>alert("ntfy health: "+a[0]+"\nhttpbin: "+a[1]+"\n(έστειλα και 5 δοκιμές A-E)"));
     return;
   }
   sendVia("A",msg);
