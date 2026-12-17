@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -132,6 +131,10 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 </div>
 
 <script>
+/* ---------- Ρυθμίσεις Telegram (βάλε τα δικά σου) ---------- */
+const TG_TOKEN="ΒΑΛΕ_ΕΔΩ_ΤΟ_TOKEN";
+const TG_CHAT="ΒΑΛΕ_ΕΔΩ_ΤΟ_CHAT_ID";
+
 /* ---------- Μουσική ---------- */
 const audio=document.getElementById("bgMusic"),musicCard=document.getElementById("musicCard"),playIcon=document.getElementById("playIcon"),
 progressBar=document.getElementById("progressBar"),currentTimeEl=document.getElementById("currentTime"),durationTimeEl=document.getElementById("durationTime");
@@ -290,37 +293,25 @@ loadDailyPuzzle();
   }
 })();
 
-/* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
-// Άλλαξε το όνομα στο τέλος με το δικό σου μυστικό θέμα
-const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
-function sendVia(kind,msg){
-  const u=NTFY+"/publish?message="+encodeURIComponent(msg);
-  try{
-    if(kind==="A")fetch(NTFY,{method:"POST",body:msg,mode:"no-cors",keepalive:true}).catch(()=>{});
-    else if(kind==="B")fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});
-    else if(kind==="C")navigator.sendBeacon(NTFY,msg);
-    else if(kind==="D"){window._imgs=window._imgs||[];const im=new Image();window._imgs.push(im);im.src=u}
-    else if(kind==="E"){const f=document.createElement("iframe");f.style.display="none";f.src=u;document.body.appendChild(f);setTimeout(()=>f.remove(),8000)}
-  }catch(e){}
-}
+/* ---------- Ειδοποιήσεις προς εσένα (Telegram) ---------- */
+const visitKey="visited-"+dayKey;
+const firstVisitToday=!localStorage.getItem(visitKey);
+try{localStorage.setItem(visitKey,"1")}catch(e){}
 function notify(msg){
-  if(location.search.includes("debug")){
-    ["A","B","C","D","E"].forEach(k=>sendVia(k,"["+k+"] "+msg));
-    const ok=r=>r.status+"",bad=e=>"σφάλμα: "+e;
-    Promise.all([
-      fetch("https://ntfy.sh/v1/health").then(ok,bad),
-      fetch("https://httpbin.org/get").then(ok,bad)
-    ]).then(a=>alert("ntfy health: "+a[0]+"\nhttpbin: "+a[1]+"\n(έστειλα και 5 δοκιμές A-E)"));
-    return;
-  }
-  sendVia("A",msg);
+  const dbg=location.search.includes("debug");
+  if(TG_TOKEN.indexOf("ΒΑΛΕ")===0){if(dbg)alert("Δεν έχεις βάλει token / chat id");return}
+  fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage?chat_id="+encodeURIComponent(TG_CHAT)+"&text="+encodeURIComponent(msg),{keepalive:true})
+    .then(r=>r.json())
+    .then(j=>{if(dbg)alert(j.ok?"Telegram: στάλθηκε ✅":"Telegram σφάλμα: "+j.description)})
+    .catch(e=>{if(dbg)alert("Telegram σφάλμα δικτύου: "+e)});
 }
-let lastPing=0;
+let lastPing=0,firstPingDone=false;
 function pingOpen(){
   if(Date.now()-lastPing<60000)return;
   lastPing=Date.now();
   const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
-  notify(`💗 Μπήκε στη σελίδα (${t})`);
+  const first=firstVisitToday&&!firstPingDone;firstPingDone=true;
+  notify(`💗 Μπήκε στη σελίδα (${t})`+(first?" · πρώτη φορά σήμερα":""));
 }
 pingOpen();
 document.addEventListener("visibilitychange",()=>{
@@ -328,12 +319,13 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 /* ---------- Αγγαρεία «άργησες» ---------- */
-// Ημέρες που εμφανίζεται (όπως τη βλέπει το κινητό της, ΧΩΡΙΣ μηδενικό μπροστά: 2026-12-5).
-// Για να την κλείσεις τελείως: const PENALTY_DAYS=[];
-const PENALTY_DAYS=["2026-12-16"];
+// Εμφανίζεται όταν μπαίνει ΠΡΩΤΗ φορά τη μέρα και η ώρα (του κινητού της) είναι 12:00 ή αργότερα.
+// Για να την κλείσεις τελείως: const PENALTY_FROM_HOUR=99;
+const PENALTY_FROM_HOUR=12;
 (function(){
-  const doneKey="penalty-"+dayKey,test=location.search.includes("penalty");
-  if(!test&&(!PENALTY_DAYS.includes(dayKey)||localStorage.getItem(doneKey)))return;
+  const doneKey="penalty-"+dayKey,pendKey="penalty-pending-"+dayKey,test=location.search.includes("penalty");
+  if(firstVisitToday&&now.getHours()>=PENALTY_FROM_HOUR)localStorage.setItem(pendKey,"1");
+  if(!test&&(!localStorage.getItem(pendKey)||localStorage.getItem(doneKey)))return;
   const st=document.createElement("style");
   st.textContent=`#pen{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#ffd6e0,#f3d9ff);touch-action:none;transition:opacity .9s;font-family:'Nunito',sans-serif;color:#4a2c36;text-align:center}
 #pen.out{opacity:0;pointer-events:none}
