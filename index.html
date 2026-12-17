@@ -135,6 +135,12 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 const TG_TOKEN=["9169229204",":","AAFRDFRBoo","wirb6uUUPl","Ce2GqqZfWb","8L57A"].join("");
 const TG_CHAT="5522077279";
 
+/* ---------- «Είμαι εγώ» (Γ): άνοιξε τη σελίδα μία φορά με ?me στο τέλος ---------- */
+// Για να το σβήσεις: άνοιξε τη σελίδα με ?me=off
+if(location.search.includes("me=off"))localStorage.removeItem("isMe");
+else if(/[?&]me(&|$|=)/.test(location.search))localStorage.setItem("isMe","1");
+const IS_ME=!!localStorage.getItem("isMe");
+
 /* ---------- Μουσική ---------- */
 const audio=document.getElementById("bgMusic"),musicCard=document.getElementById("musicCard"),playIcon=document.getElementById("playIcon"),
 progressBar=document.getElementById("progressBar"),currentTimeEl=document.getElementById("currentTime"),durationTimeEl=document.getElementById("durationTime");
@@ -299,6 +305,7 @@ const firstVisitToday=!localStorage.getItem(visitKey);
 try{localStorage.setItem(visitKey,"1")}catch(e){}
 function notify(msg){
   const dbg=location.search.includes("debug");
+  if(IS_ME)msg="(Γ) "+msg;
   if(TG_TOKEN.indexOf("ΒΑΛΕ")===0){if(dbg)alert("Δεν έχεις βάλει token / chat id");return}
   fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage?chat_id="+encodeURIComponent(TG_CHAT)+"&text="+encodeURIComponent(msg),{keepalive:true})
     .then(r=>r.json())
@@ -324,6 +331,7 @@ document.addEventListener("visibilitychange",()=>{
 const PENALTY_FROM_HOUR=12;
 (function(){
   const doneKey="penalty-"+dayKey,pendKey="penalty-pending-"+dayKey,test=location.search.includes("penalty");
+  if(IS_ME&&!test)return;
   if(firstVisitToday&&now.getHours()>=PENALTY_FROM_HOUR)localStorage.setItem(pendKey,"1");
   if(!test&&(!localStorage.getItem(pendKey)||localStorage.getItem(doneKey)))return;
   const st=document.createElement("style");
