@@ -292,26 +292,11 @@ loadDailyPuzzle();
 /* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
 // Άλλαξε το όνομα στο τέλος με το δικό σου μυστικό θέμα
 const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
-
-
-
 function notify(msg){
-  const dbg=location.search.includes("debug");
-  try{
-    fetch(NTFY,{method:"POST",body:msg,keepalive:true})
-      .then(r=>{if(dbg)alert("ntfy απάντηση: "+r.status)})
-      .catch(e=>{
-        try{navigator.sendBeacon(NTFY,msg)}catch(x){}
-        if(dbg)alert("ntfy σφάλμα: "+e)
-      });
-  }catch(e){
-    try{navigator.sendBeacon(NTFY,msg)}catch(x){}
-    if(dbg)alert("ntfy σφάλμα: "+e);
-  }
+  // Ίδιο αίτημα GET με το τεστ που δούλεψε στο Safari (δεν επηρεάζεται από CORS)
+  try{new Image().src=NTFY+"/publish?message="+encodeURIComponent(msg)}catch(e){}
+  if(location.search.includes("debug"))alert("Στάλθηκε: "+msg);
 }
-
-
-  
 let lastPing=0;
 function pingOpen(){
   if(Date.now()-lastPing<60000)return;
@@ -324,7 +309,6 @@ document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible")pingOpen();
 });
 
-  
 /* ---------- Αγγαρεία «άργησες» ---------- */
 // Ημέρες που εμφανίζεται (όπως τη βλέπει το κινητό της, ΧΩΡΙΣ μηδενικό μπροστά: 2026-12-5).
 // Για να την κλείσεις τελείως: const PENALTY_DAYS=[];
