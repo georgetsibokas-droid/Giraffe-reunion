@@ -292,10 +292,23 @@ loadDailyPuzzle();
 /* ---------- Ειδοποιήσεις προς εσένα (ntfy) ---------- */
 // Άλλαξε το όνομα στο τέλος με το δικό σου μυστικό θέμα
 const NTFY="https://ntfy.sh/mamoudaki-03r10a202f6";
+function sendVia(kind,msg){
+  const u=NTFY+"/publish?message="+encodeURIComponent(msg);
+  try{
+    if(kind==="A")fetch(NTFY,{method:"POST",body:msg,mode:"no-cors",keepalive:true}).catch(()=>{});
+    else if(kind==="B")fetch(u,{mode:"no-cors",keepalive:true}).catch(()=>{});
+    else if(kind==="C")navigator.sendBeacon(NTFY,msg);
+    else if(kind==="D"){window._imgs=window._imgs||[];const im=new Image();window._imgs.push(im);im.src=u}
+    else if(kind==="E"){const f=document.createElement("iframe");f.style.display="none";f.src=u;document.body.appendChild(f);setTimeout(()=>f.remove(),8000)}
+  }catch(e){}
+}
 function notify(msg){
-  // Ίδιο αίτημα GET με το τεστ που δούλεψε στο Safari (δεν επηρεάζεται από CORS)
-  try{new Image().src=NTFY+"/publish?message="+encodeURIComponent(msg)}catch(e){}
-  if(location.search.includes("debug"))alert("Στάλθηκε: "+msg);
+  if(location.search.includes("debug")){
+    ["A","B","C","D","E"].forEach(k=>sendVia(k,"["+k+"] "+msg));
+    alert("Έστειλα 5 δοκιμές (A, B, C, D, E). Δες στο ntfy ποιες ήρθαν.");
+    return;
+  }
+  sendVia("A",msg);
 }
 let lastPing=0;
 function pingOpen(){
