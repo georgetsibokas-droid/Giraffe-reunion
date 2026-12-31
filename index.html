@@ -209,12 +209,12 @@ function pickPhoto(photos){
   return photos[a[Math.abs(totalDays)%n]];
 }
 
-/* ---------- Βαθμίδα δυσκολίας ανά ώρα (6 / 12 / 15 κομμάτια) ---------- */
-const TIER_KEY="puzzle-tier-v3-"+dayKey;
+/* ---------- Βαθμίδα δυσκολίας ανά ώρα (9 / 15 / 18 κομμάτια) ---------- */
+const TIER_KEY="puzzle-tier-v4-"+dayKey;
 function computeTierForHour(hour){
-  if(hour>=17)return {cols:5,rows:3,pieces:15,level:3,msg:"Κακό μαμουδάκιιιι τι ώρα είναι αυτή?! Το παζλ έχει 15 κομμάτια σήμερα🤓🫠"};
-  if(hour>=12)return {cols:4,rows:3,pieces:12,level:2,msg:"Ειιι μαμουδάκι άργησες λίγο. Το παζλ έχει 12 κομμάτια τώρα!🙃"};
-  return {cols:3,rows:2,pieces:6,level:1,msg:"Σήμερα ήσουν καλό μαμουδάκι, το παζλ θα έχει μόνο 6 κομμάτια🥰"};
+  if(hour>=17)return {cols:6,rows:3,pieces:18,level:3,msg:"Κακό μαμουδάκιιιι τι ώρα είναι αυτή?! Το παζλ έχει 18 κομμάτια σήμερα🤓🫠"};
+  if(hour>=12)return {cols:5,rows:3,pieces:15,level:2,msg:"Ειιι μαμουδάκι άργησες λίγο. Το παζλ έχει 15 κομμάτια τώρα!🙃"};
+  return {cols:3,rows:3,pieces:9,level:1,msg:"Σήμερα ήσουν καλό μαμουδάκι, το παζλ θα έχει μόνο 9 κομμάτια🥰"};
 }
 function getPuzzleTier(){
   const saved=localStorage.getItem(TIER_KEY);
@@ -239,7 +239,7 @@ puzzleEl.style.gridTemplateRows=`repeat(${ROWS},1fr)`;
 tierBanner.textContent=puzzleTier.msg;
 
 let order=[],selected=null,moves=0,imgUrl="",solved=false;
-const SOLVED_KEY=`solved-v3-${dayKey}-${TOTAL_TILES}`;
+const SOLVED_KEY=`solved-v4-${dayKey}-${TOTAL_TILES}`;
 
 function squareImage(src){
   return new Promise(res=>{
