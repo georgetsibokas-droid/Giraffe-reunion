@@ -7,187 +7,64 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Μαζί">
-<title>Σε αγαπάω ζωή μου 💎❤️</title>
+<title>Υπό επεξεργασία και συντήρηση</title>
 <link rel="apple-touch-icon" href="IMG_1804.jpeg" />
 <link rel="icon" type="image/jpeg" href="IMG_1804.jpeg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:linear-gradient(135deg,#ffd6e0 0%,#ffeef2 48%,#f3d9ff 100%);--card:rgba(255,255,255,.48);--primary:#e63963;--text:#4a2c36;--muted:#7a5260}
+:root{--bg:#f4f2f4;--card:#ffffff;--primary:#4a3c42;--accent:#8a6b77;--muted:#7d7176;--border:#e6e0e3}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Nunito',sans-serif;background:var(--bg);background-size:200% 200%;animation:bgShift 14s ease infinite;color:var(--text);min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));overflow-x:hidden}
-@keyframes bgShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-.hearts-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.floating-heart{position:absolute;bottom:-50px;animation:floatUp linear infinite}
-@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}15%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-110vh) rotate(360deg) scale(1.15);opacity:0}}
-.container{position:relative;z-index:1;background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.75);border-radius:26px;padding:16px;max-width:410px;width:100%;text-align:center;box-shadow:0 18px 40px rgba(230,57,99,.14);animation:rise .8s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;display:flex;align-items:center;justify-content:center;gap:6px}
-.pulse-heart{display:inline-block;animation:hb 1.4s infinite ease-in-out}
-@keyframes hb{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}50%{transform:scale(1)}75%{transform:scale(1.15)}}
-.subtitle{font-size:.88rem;color:var(--muted);margin-bottom:12px;font-weight:700}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.time-box{background:rgba(255,255,255,.85);border-radius:14px;padding:8px 4px;box-shadow:0 6px 14px rgba(230,57,99,.08);border:1px solid #fff}
-.time-box span{display:block;font-size:1.4rem;font-weight:800;color:var(--primary);line-height:1.1;font-variant-numeric:tabular-nums}
-.time-box small{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.reunited-msg{display:none;font-size:1.35rem;font-weight:800;color:var(--primary);padding:14px;background:rgba(255,255,255,.85);border-radius:16px;margin-bottom:16px}
-
-/* Polaroid + puzzle */
-.polaroid{background:rgba(255,255,255,.92);padding:9px 9px 10px;border-radius:16px;box-shadow:0 10px 24px rgba(74,44,54,.12);transform:rotate(-1deg);margin-bottom:10px;position:relative;overflow:hidden}
-.polaroid.solved{animation:pop .7s ease both}
-@keyframes pop{0%{transform:rotate(-1deg) scale(1)}40%{transform:rotate(1deg) scale(1.05)}100%{transform:rotate(-1deg) scale(1)}}
-.polaroid.solved::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:shine 1.4s .3s ease forwards;pointer-events:none}
-@keyframes shine{to{transform:translateX(120%)}}
-.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#fce8ed;position:relative;transition:gap .5s ease}
-.puzzle.solved{gap:0;background-size:cover;background-position:center}
-.tile{background-size:300% 300%;background-color:#fce8ed;cursor:pointer;border-radius:4px;transition:transform .2s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
-.puzzle.solved .tile{opacity:0;pointer-events:none;transition:opacity .4s}
-.tile.sel{transform:scale(.9);box-shadow:0 0 0 3px var(--primary);z-index:2}
-.tile.swap{animation:swap .35s ease}
-@keyframes swap{0%{transform:scale(.85);opacity:.5}100%{transform:scale(1);opacity:1}}
-.hintimg{position:absolute;inset:0;background-size:cover;opacity:0;pointer-events:none;transition:opacity .3s;border-radius:10px}
-.hintimg.show{opacity:1}
-.caption{font-family:'Marck Script',cursive;font-size:1.3rem;margin-top:6px;min-height:1.6em}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px;font-size:.78rem;font-weight:800;color:var(--muted)}
-.hint-btn{border:none;background:rgba(230,57,99,.12);color:var(--primary);font:inherit;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer}
-.footer-note{font-size:.82rem;font-weight:700;opacity:.85;margin-bottom:12px}
-
-/* Confetti */
-.confetti{position:fixed;left:50%;top:45%;font-size:22px;pointer-events:none;z-index:50;animation:burst 1.6s ease-out forwards}
-@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.2);opacity:0}}
-
-/* Music */
-.music-card{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:18px;padding:10px 12px;box-shadow:0 8px 20px rgba(230,57,99,.1);text-align:left}
-.music-top{display:flex;align-items:center;gap:10px}
-.album-art{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0}
-.music-card.playing .album-art{animation:spin 8s linear infinite;border-radius:50%}
-@keyframes spin{to{transform:rotate(360deg)}}
-.track-info{flex:1;min-width:0}
-.track-title-row{display:flex;align-items:center;gap:6px}
-.track-title{font-size:.92rem;font-weight:800}
-.track-artist{font-size:.76rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.equalizer{display:inline-flex;align-items:flex-end;gap:2px;height:11px;opacity:0;transition:opacity .25s}
-.music-card.playing .equalizer{opacity:1}
-.equalizer span{width:2.5px;background:var(--primary);border-radius:2px;height:4px}
-.music-card.playing .equalizer span:nth-child(1){animation:eq .6s infinite ease-in-out}
-.music-card.playing .equalizer span:nth-child(2){animation:eq .8s infinite ease-in-out .15s}
-.music-card.playing .equalizer span:nth-child(3){animation:eq .5s infinite ease-in-out .3s}
-@keyframes eq{0%,100%{height:3px}50%{height:11px}}
-.play-circle{width:38px;height:38px;border-radius:50%;border:none;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(230,57,99,.3)}
-.play-circle:active{transform:scale(.92)}
-.progress-row{display:flex;align-items:center;gap:8px;margin-top:8px}
-.time-label{font-size:.66rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px}
-.time-label.right{text-align:right}
-.progress-bar{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:999px;background:rgba(230,57,99,.18);outline:none;cursor:pointer}
-.progress-bar::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--primary)}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--primary);min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.container{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px 18px;max-width:410px;width:100%;text-align:center;box-shadow:0 12px 30px rgba(45,32,37,.06)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#f3eef0;color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px;border:1px solid var(--border)}
+h1{font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:14px;line-height:1.35}
+.photo-frame{background:#fafafa;padding:8px;border-radius:16px;border:1px solid var(--border);margin-bottom:16px}
+.photo-box{width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#ece8ea;display:flex;align-items:center;justify-content:center}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.loading-text{font-size:.85rem;color:var(--muted);font-weight:600}
+.message{font-size:.94rem;font-weight:600;color:var(--muted);line-height:1.55;padding:0 6px}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.status{font-size:.78rem;font-weight:700;color:#998d92}
 </style>
 </head>
 <body>
-<div class="hearts-bg" id="heartsBg"></div>
-<audio id="bgMusic" src="song.m4a" loop preload="metadata"></audio>
 
 <div class="container">
-  <h1>Αντίστροφη Μέτρηση <span class="pulse-heart">💗</span></h1>
-  <p class="subtitle">31 Μαΐου • Για πάντα μαζί μωράκι μου</p>
-  <div class="reunited-msg" id="reunitedMsg">Επιτέλους μαζί! 💖🎉</div>
+  <div class="badge">🛠️ Η σελίδα είναι υπό επεξεργασία</div>
 
-  <div class="countdown" id="countdown">
-    <div class="time-box"><span id="days">00</span><small>Μέρες</small></div>
-    <div class="time-box"><span id="hours">00</span><small>Ώρες</small></div>
-    <div class="time-box"><span id="minutes">00</span><small>Λεπτά</small></div>
-    <div class="time-box"><span id="seconds">00</span><small>Δευτ.</small></div>
-  </div>
+  <h1>Η ανάμνησή μας για σήμερα ήταν αυτή</h1>
 
-  <div class="polaroid" id="polaroid">
-    <div class="puzzle" id="puzzle"><div class="hintimg" id="hintImg"></div></div>
-    <div class="caption" id="caption">Λύσε το παζλ για να δεις την ανάμνησή μας 🧩</div>
-  </div>
-
-  <div class="toolbar">
-    <span id="moves">Κινήσεις: 0</span>
-    <button class="hint-btn" id="hintBtn">sneaky pic🙈</button>
-  </div>
-
-  <p class="footer-note">Κάθε μέρα κι ένα βήμα πιο κοντά σου μαμουδάκι μου 💎</p>
-
-  <div class="music-card" id="musicCard">
-    <div class="music-top">
-      <img src="IMG_1804.jpeg" alt="Album Art" class="album-art" />
-      <div class="track-info">
-        <div class="track-title-row"><span class="track-title">Perfect</span><div class="equalizer"><span></span><span></span><span></span></div></div>
-        <div class="track-artist">Ed Sheeran • Το τραγουδάκι μας</div>
-      </div>
-      <button class="play-circle" id="playBtn" onclick="toggleMusic()" aria-label="Play or Pause">
-        <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-    <div class="progress-row">
-      <span class="time-label" id="currentTime">0:00</span>
-      <input type="range" class="progress-bar" id="progressBar" value="0" min="0" max="100" step="0.1" />
-      <span class="time-label right" id="durationTime">4:23</span>
+  <div class="photo-frame">
+    <div class="photo-box" id="photoBox">
+      <span class="loading-text">Φόρτωση φωτογραφίας...</span>
     </div>
   </div>
+
+  <p class="message">
+    Συγγνώμη, θα προσπαθήσω να κάνω κάτι πιο ενδιαφέρον τώρα από την καινούργια χρονιά που σου τραβάει την προσοχή και σου κινεί το ενδιαφέρον.
+  </p>
+
+  <div class="divider"></div>
+  <p class="status">Επιστρέφω σύντομα με νέα πιο ενδιαφέρουσα έκδοση.</p>
 </div>
 
 <script>
-/* ---------- Ρυθμίσεις Telegram (βάλε τα δικά σου) ---------- */
+/* ---------- Ρυθμίσεις Telegram ---------- */
 const TG_TOKEN=["9169229204",":","AAFRDFRBoo","wirb6uUUPl","Ce2GqqZfWb","8L57A"].join("");
 const TG_CHAT="5522077279";
 
-/* ---------- «Είμαι εγώ» (Γ): άνοιξε τη σελίδα μία φορά με ?me στο τέλος ---------- */
-// Για να το σβήσεις: άνοιξε τη σελίδα με ?me=off
+/* ---------- «Είμαι εγώ» (?me) ---------- */
 if(location.search.includes("me=off"))localStorage.removeItem("isMe");
 else if(/[?&]me(&|$|=)/.test(location.search))localStorage.setItem("isMe","1");
 const IS_ME=!!localStorage.getItem("isMe");
-
-/* ---------- Μουσική ---------- */
-const audio=document.getElementById("bgMusic"),musicCard=document.getElementById("musicCard"),playIcon=document.getElementById("playIcon"),
-progressBar=document.getElementById("progressBar"),currentTimeEl=document.getElementById("currentTime"),durationTimeEl=document.getElementById("durationTime");
-const playSVG='<path d="M8 5v14l11-7z"/>',pauseSVG='<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-const fmt=s=>isNaN(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
-function toggleMusic(){
-  if(audio.paused){
-    audio.play();
-    musicCard.classList.add("playing");playIcon.innerHTML=pauseSVG;
-    if(!localStorage.getItem("played-"+dayKey)){
-      localStorage.setItem("played-"+dayKey,"1");
-      const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
-      notify(`🎵 Πάτησε play στο τραγούδι μας (${t})`);
-    }
-  }else{
-    audio.pause();musicCard.classList.remove("playing");playIcon.innerHTML=playSVG;
-  }
-}
-audio.addEventListener("loadedmetadata",()=>durationTimeEl.textContent=fmt(audio.duration));
-audio.addEventListener("timeupdate",()=>{
-  if(!audio.duration)return;
-  const p=audio.currentTime/audio.duration*100;
-  progressBar.value=p;
-  progressBar.style.background=`linear-gradient(to right,#e63963 ${p}%,rgba(230,57,99,.18) ${p}%)`;
-  currentTimeEl.textContent=fmt(audio.currentTime);
-});
-progressBar.addEventListener("input",()=>{if(audio.duration)audio.currentTime=progressBar.value/100*audio.duration});
-
-/* ---------- Αντίστροφη μέτρηση ---------- */
-const targetDate=new Date("2027-05-31T00:00:00+03:00").getTime();
-function updateCountdown(){
-  const d=targetDate-Date.now();
-  if(d<=0){countdown.style.display="none";reunitedMsg.style.display="block";return}
-  const set=(id,v)=>document.getElementById(id).textContent=String(v).padStart(2,"0");
-  set("days",Math.floor(d/864e5));set("hours",Math.floor(d%864e5/36e5));
-  set("minutes",Math.floor(d%36e5/6e4));set("seconds",Math.floor(d%6e4/1e3));
-}
-updateCountdown();setInterval(updateCountdown,1000);
 
 /* ---------- Φωτογραφία της ημέρας (ίδια λογική με πριν) ---------- */
 const now=new Date(),dayKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
 const totalDays=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5);
 const seeded=s=>{const x=Math.sin(s*9999.91)*10000;return x-Math.floor(x)};
 
-// Κάθε φωτογραφία εμφανίζεται ΜΙΑ φορά ανά κύκλο: πρώτα περνούν όλες (σε τυχαία, αλλά σταθερή σειρά),
-// και μετά ξεκινά νέος κύκλος με νέο ανακάτεμα. Στην αρχή του νέου κύκλου αποφεύγονται οι τελευταίες
-// φωτογραφίες του προηγούμενου, ώστε να μην εμφανιστεί η ίδια ξανά σχεδόν αμέσως.
 function pickPhoto(photos){
   const n=photos.length;
   if(n<3)return photos[totalDays%n];
@@ -207,108 +84,22 @@ function pickPhoto(photos){
   return photos[a[totalDays%n]];
 }
 
-/* ---------- Παζλ 3x3 ---------- */
-const N=3,puzzleEl=document.getElementById("puzzle"),polaroid=document.getElementById("polaroid"),
-captionEl=document.getElementById("caption"),movesEl=document.getElementById("moves"),
-hintImg=document.getElementById("hintImg"),hintBtn=document.getElementById("hintBtn");
-let order=[],selected=null,moves=0,imgUrl="",solved=false;
-const SOLVED_KEY="solved-"+dayKey;
-
-// Κόβει την εικόνα σε τετράγωνο (cover) ώστε το παζλ να μη στρεβλώνεται
-function squareImage(src){
-  return new Promise(res=>{
-    const im=new Image();
-    im.onload=()=>{
-      try{
-        const s=Math.min(im.width,im.height),c=document.createElement("canvas");
-        c.width=c.height=720;
-        c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,720,720);
-        res(c.toDataURL("image/jpeg",.9));
-      }catch(e){res(src)}
-    };
-    im.onerror=()=>res(src);
-    im.src=src;
-  });
-}
-
-function shuffled(){
-  const a=[...Array(N*N).keys()];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(seeded(totalDays*31+i)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-  if(a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];
-  return a;
-}
-
-function render(animIdx=[]){
-  puzzleEl.querySelectorAll(".tile").forEach(t=>t.remove());
-  order.forEach((id,pos)=>{
-    const t=document.createElement("div");
-    t.className="tile"+(selected===pos?" sel":"")+(animIdx.includes(pos)?" swap":"");
-    t.style.backgroundImage=`url("${imgUrl}")`;
-    t.style.backgroundPosition=`${(id%N)*100/(N-1)}% ${Math.floor(id/N)*100/(N-1)}%`;
-    t.onclick=()=>tap(pos);
-    puzzleEl.appendChild(t);
-  });
-}
-
-function tap(pos){
-  if(solved)return;
-  if(selected===null){selected=pos;render();return}
-  if(selected===pos){selected=null;render();return}
-  [order[selected],order[pos]]=[order[pos],order[selected]];
-  const a=[selected,pos];selected=null;moves++;
-  movesEl.textContent="Κινήσεις: "+moves;
-  render(a);
-  if(order.every((v,i)=>v===i))win(false);
-}
-
-function win(instant){
-  solved=true;
-  if(!instant)notify(`🧩 Έλυσε το παζλ σε ${moves} κινήσεις! 🎉`);
-  puzzleEl.style.backgroundImage=`url("${imgUrl}")`;
-  puzzleEl.classList.add("solved");
-  captionEl.textContent="Η ανάμνησή μας για σήμερα ⭐️";
-  document.querySelector(".toolbar").style.display="none";
-  if(!instant){polaroid.classList.add("solved");confetti();localStorage.setItem(SOLVED_KEY,"1")}
-}
-
-function confetti(){
-  const sym=["❤️","💕","💗","💖","🌸","💜","✨"];
-  for(let i=0;i<34;i++){
-    const c=document.createElement("div");c.className="confetti";
-    c.textContent=sym[i%sym.length];
-    const ang=Math.random()*Math.PI*2,dist=110+Math.random()*190;
-    c.style.setProperty("--dx",Math.cos(ang)*dist+"px");
-    c.style.setProperty("--dy",Math.sin(ang)*dist-60+"px");
-    c.style.setProperty("--r",(Math.random()*540-270)+"deg");
-    document.body.appendChild(c);setTimeout(()=>c.remove(),1700);
-  }
-}
-
-hintBtn.onclick=()=>{hintImg.classList.add("show");setTimeout(()=>hintImg.classList.remove("show"),1500)};
-
-async function loadDailyPuzzle(){
+async function loadDailyPhoto(){
+  const box=document.getElementById("photoBox");
   try{
     const photos=await (await fetch(`photos.json?v=${new Date().toDateString()}`)).json();
-    if(!photos||!photos.length)return;
-    imgUrl=await squareImage(`photos/${pickPhoto(photos)}`);
-    hintImg.style.backgroundImage=`url("${imgUrl}")`;
-    if(localStorage.getItem(SOLVED_KEY)){order=[...Array(N*N).keys()];render();win(true)}
-    else{order=shuffled();render()}
-  }catch(e){console.error("Σφάλμα φόρτωσης:",e)}
-}
-loadDailyPuzzle();
-
-/* ---------- Καρδούλες στο φόντο ---------- */
-(function(){
-  const c=document.getElementById("heartsBg"),s=["❤️","💕","💗","💖","🌸","💜"];
-  for(let i=0;i<28;i++){
-    const h=document.createElement("div");h.className="floating-heart";
-    h.textContent=s[Math.floor(Math.random()*s.length)];
-    h.style.left=Math.random()*100+"vw";h.style.fontSize=Math.random()*16+15+"px";
-    h.style.animationDuration=Math.random()*6+6+"s";h.style.animationDelay=Math.random()*7+"s";
-    c.appendChild(h);
+    if(!photos||!photos.length){box.innerHTML='<span class="loading-text">Δεν βρέθηκε φωτογραφία.</span>';return}
+    const img=new Image();
+    img.src=`photos/${pickPhoto(photos)}`;
+    img.alt="Η ανάμνησή μας για σήμερα";
+    img.onload=()=>{box.innerHTML="";box.appendChild(img)};
+    img.onerror=()=>{box.innerHTML='<span class="loading-text">Αδυναμία φόρτωσης φωτογραφίας.</span>'};
+  }catch(e){
+    console.error("Σφάλμα φόρτωσης:",e);
+    box.innerHTML='<span class="loading-text">Αδυναμία φόρτωσης φωτογραφίας.</span>';
   }
-})();
+}
+loadDailyPhoto();
 
 /* ---------- Ειδοποιήσεις προς εσένα (Telegram) ---------- */
 const visitKey="visited-"+dayKey;
@@ -329,133 +120,11 @@ function pingOpen(){
   lastPing=Date.now();
   const t=new Date().toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"});
   const first=firstVisitToday&&!firstPingDone;firstPingDone=true;
-  notify(`💗 Μπήκε στη σελίδα (${t})`+(first?" · πρώτη φορά σήμερα":""));
+  notify(`🛠️ Μπήκε στη σελίδα (${t})`+(first?" · πρώτη φορά σήμερα":""));
 }
 pingOpen();
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible")pingOpen();
-});
-
-/* ---------- Αγγαρεία «άργησες» ---------- */
-// Εμφανίζεται όταν μπαίνει ΠΡΩΤΗ φορά τη μέρα και η ώρα (του κινητού της) είναι 12:00 ή αργότερα.
-// Για να την κλείσεις τελείως: const PENALTY_FROM_HOUR=99;
-const PENALTY_FROM_HOUR=12;
-(function(){
-  const doneKey="penalty-"+dayKey,pendKey="penalty-pending-"+dayKey,test=location.search.includes("penalty");
-  if(IS_ME&&!test)return;
-  if(firstVisitToday&&now.getHours()>=PENALTY_FROM_HOUR)localStorage.setItem(pendKey,"1");
-  if(!test&&(!localStorage.getItem(pendKey)||localStorage.getItem(doneKey)))return;
-  const st=document.createElement("style");
-  st.textContent=`#pen{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#ffd6e0,#f3d9ff);touch-action:none;transition:opacity .9s;font-family:'Nunito',sans-serif;color:#4a2c36;text-align:center}
-#pen.out{opacity:0;pointer-events:none}
-#pen .txt{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;padding:0 18px;pointer-events:none}
-#pen h2{font-size:1.1rem;font-weight:800;color:#e63963;line-height:1.25}
-#pen p{font-size:.88rem;font-weight:700;margin-top:8px}
-#pen svg{position:absolute;inset:0;width:100%;height:100%}
-#pen #ph{cursor:grab}
-#penok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;animation:penin .5s forwards}
-@keyframes penin{to{opacity:1}}
-#penok .card{background:rgba(255,255,255,.96);border-radius:26px;padding:26px 22px;max-width:340px;width:100%;box-shadow:0 18px 40px rgba(230,57,99,.28);transform:scale(.9);animation:penpop .5s .1s forwards}
-@keyframes penpop{to{transform:scale(1)}}
-#penok .m1{font-size:1.2rem;font-weight:800;color:#e63963;line-height:1.3}
-#penok .m2{font-size:1rem;font-weight:700;margin-top:10px}
-#penok .cd{font-size:2.8rem;font-weight:800;color:#e63963;margin-top:12px;font-variant-numeric:tabular-nums}
-.confetti{z-index:200!important}`;
-  document.head.appendChild(st);
-  const el=document.createElement("div");el.id="pen";
-  el.innerHTML=`<div class="txt"><h2 id="pt">Ααα τώρα θυμήθηκες ότι υπάρχω; 😒 Άργησες σήμερα, θα πρέπει να το πληρώσεις! 🙈</h2><p id="pp">Πες μου πόσο με αγαπάς τουλάχιστον για να το ξεχάσω 💗 (σύρε την καρδούλα)</p></div>
-<svg id="psvg"><path id="ppath" fill="none" stroke="rgba(230,57,99,.22)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path id="pfill" fill="none" stroke="#e63963" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="ph"><circle r="40" fill="transparent"/><circle r="23" fill="#fff" stroke="#e63963" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central" font-size="22">💗</text></g></svg>`;
-  document.body.appendChild(el);
-  const $=id=>el.querySelector("#"+id),path=$("ppath"),fill=$("pfill"),h=$("ph"),svg=$("psvg"),pt=$("pt"),pp=$("pp");
-  const W=innerWidth,H=innerHeight;
-  const P0=[];for(let i=0;i<11;i++)P0.push([i%2?.88:.12,.24+i*.062]);P0.push([.5,.9]);
-  const P=P0.map(a=>[a[0]*W,a[1]*H]);
-  const d=P.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  path.setAttribute("d",d);fill.setAttribute("d",d);
-  const L=path.getTotalLength();
-  let vis=Math.min(W*.22,L*.12),cur=0,started=false,drag=false,done=false;
-  function draw(){
-    path.style.strokeDasharray=`${vis} ${L*2}`;
-    fill.style.strokeDasharray=`${cur} ${L*2}`;
-    const q=path.getPointAtLength(cur);
-    h.setAttribute("transform",`translate(${q.x},${q.y})`);
-  }
-  draw();
-  // Η μπάρα «μεγαλώνει» μόλις αρχίσει να τη σέρνει
-  function grow(){
-    const t0=performance.now(),v0=vis;
-    (function f(t){
-      const k=Math.min(1,(t-t0)/1000);
-      vis=v0+(L-v0)*(1-Math.pow(1-k,3));
-      draw();
-      if(k<1)requestAnimationFrame(f);
-    })(t0);
-  }
-  function pos(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
-  h.addEventListener("pointerdown",e=>{
-    e.preventDefault();drag=true;
-    if(!started){
-      started=true;grow();
-      pp.textContent="Χαχα, δεν είπα ότι θα είναι εύκολο 🙈 Συνέχισεεεε";
-    }
-  });
-  addEventListener("pointermove",e=>{
-    if(!drag||done)return;
-    const xy=pos(e),x=xy[0],y=xy[1];
-    const end=path.getPointAtLength(L);
-    if(cur>L-120&&Math.hypot(end.x-x,end.y-y)<60){cur=L;draw();progress();return}
-    let moved=false,bd=1e9;
-    for(let k=0;k<4;k++){
-      let best=cur;bd=1e9;
-      const lo=Math.max(0,cur-20),hi=Math.min(vis,cur+70);
-      for(let t0=lo;t0<hi+3;t0+=3){
-        const t=Math.min(t0,hi),q=path.getPointAtLength(t),dd=Math.hypot(q.x-x,q.y-y);
-        if(dd<bd){bd=dd;best=t}
-      }
-      if(bd<28&&best>cur+1){cur=best;moved=true}else break;
-    }
-    if(moved){draw();progress()}
-    else if(bd>45&&cur>0&&cur<L-60){
-      cur=0;drag=false;draw();
-      pp.textContent="Ουπς, βγήκες εκτός! Ξανά από την αρχή 🙈";
-    }
-  });
-  function release(){drag=false}
-  addEventListener("pointerup",release);
-  addEventListener("pointercancel",release);
-  function progress(){
-    const k=cur/L;
-    if(k>.5&&k<.8)pp.textContent="Είσαι στα μισά, μην τα παρατάς 🫠 😂";
-    else if(k>=.8&&k<.98)pp.textContent="Σχεδόν... 🥹";
-    if(cur>=L-30)finish();
-  }
-  function finish(){
-    done=true;cur=L;draw();
-    localStorage.setItem(doneKey,"1");
-    notify("🙈 Έκανε την αγγαρεία! Η συγγνώμη έγινε δεκτή 💗");
-    const ok=document.createElement("div");ok.id="penok";
-    ok.innerHTML=`<div class="card"><div class="m1">Καλά μαμουδάκι μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️</div><div class="m2">Ορίστε η ανάμνησή μας 💎</div><div class="cd">6</div></div>`;
-    el.appendChild(ok);
-    confetti();
-    const c=ok.querySelector(".cd");
-    let n=6;
-    const iv=setInterval(()=>{
-      n--;
-      if(n===3)confetti();
-      if(n>0){c.textContent=n;return}
-      clearInterval(iv);
-      el.classList.add("out");setTimeout(()=>el.remove(),1000);
-    },1000);
-  }
-})();
-
-/* ---------- Αλλαγή μέρας ---------- */
-document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState!=="visible")return;
-  const n=new Date();
-  if(`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`!==dayKey)location.reload();
 });
 </script>
 </body>
