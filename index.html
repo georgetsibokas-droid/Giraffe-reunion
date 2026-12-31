@@ -39,14 +39,14 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 @keyframes pop{0%{transform:rotate(-1deg) scale(1)}40%{transform:rotate(1deg) scale(1.05)}100%{transform:rotate(-1deg) scale(1)}}
 .polaroid.solved::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:shine 1.4s .3s ease forwards;pointer-events:none}
 @keyframes shine{to{transform:translateX(120%)}}
-.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#fce8ed;position:relative;transition:gap .5s ease}
+.puzzle{display:grid;gap:3px;width:100%;border-radius:10px;overflow:hidden;background:#fce8ed;position:relative;transition:gap .5s ease}
 .puzzle.solved{gap:0;background-size:cover;background-position:center}
 .tile{background-color:#fce8ed;cursor:pointer;border-radius:4px;transition:transform .2s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
 .puzzle.solved .tile{opacity:0;pointer-events:none;transition:opacity .4s}
-.tile.sel{transform:scale(.9);box-shadow:0 0 0 3px var(--primary);z-index:2}
+.tile.sel{transform:scale(.92);box-shadow:0 0 0 3px var(--primary);z-index:2}
 .tile.swap{animation:swap .35s ease}
 @keyframes swap{0%{transform:scale(.85);opacity:.5}100%{transform:scale(1);opacity:1}}
-.hintimg{position:absolute;inset:0;background-size:cover;opacity:0;pointer-events:none;transition:opacity .3s;border-radius:10px}
+.hintimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .3s;border-radius:10px;z-index:3}
 .hintimg.show{opacity:1}
 .caption{font-family:'Marck Script',cursive;font-size:1.25rem;margin-top:6px;min-height:1.6em;line-height:1.25}
 .tier-banner{background:rgba(255,255,255,.78);border:1px solid rgba(230,57,99,.2);color:var(--primary);font-size:.8rem;font-weight:800;border-radius:14px;padding:7px 11px;margin-bottom:8px;line-height:1.35}
@@ -206,12 +206,12 @@ function pickPhoto(photos){
   return photos[a[Math.abs(totalDays)%n]];
 }
 
-/* ---------- Βαθμίδα δυσκολίας ανά ώρα (6 / 12 / 18 κομμάτια) ---------- */
-const TIER_KEY="puzzle-tier-"+dayKey;
+/* ---------- Βαθμίδα δυσκολίας ανά ώρα (6 / 12 / 15 κομμάτια) ---------- */
+const TIER_KEY="puzzle-tier-v2-"+dayKey;
 function computeTierForHour(hour){
-  if(hour>=17)return {cols:6,rows:3,pieces:18,level:3,msg:"Κακό μαμουδάκιιιι τι ώρα είναι αυτή?! Το παζλ έχει 18 κομμάτια σήμερα🤓🫠"};
-  if(hour>=12)return {cols:4,rows:3,pieces:12,level:2,msg:"Ειιι μαμουδάκι άργησες λίγο. Το παζλ εχει 12 κομμάτια τώρα!🙃"};
-  return {cols:3,rows:2,pieces:6,level:1,msg:"Σήμερα ήσουν καλό μαμουδακι το παζλ θα έχει μόνο 6 κομμάτια🥰"};
+  if(hour>=17)return {cols:5,rows:3,pieces:15,level:3,msg:"Κακό μαμουδάκιιιι τι ώρα είναι αυτή?! Το παζλ έχει 15 κομμάτια σήμερα🤓🫠"};
+  if(hour>=12)return {cols:4,rows:3,pieces:12,level:2,msg:"Ειιι μαμουδάκι άργησες λίγο. Το παζλ έχει 12 κομμάτια τώρα!🙃"};
+  return {cols:3,rows:2,pieces:6,level:1,msg:"Σήμερα ήσουν καλό μαμουδάκι, το παζλ θα έχει μόνο 6 κομμάτια🥰"};
 }
 function getPuzzleTier(){
   const saved=localStorage.getItem(TIER_KEY);
@@ -224,28 +224,36 @@ function getPuzzleTier(){
 }
 const puzzleTier=getPuzzleTier();
 
-/* ---------- Παζλ δυναμικής δυσκολίας (6 / 12 / 18) ---------- */
+/* ---------- Παζλ ίσιων/τετράγωνων κομματιών (6 / 12 / 15) ---------- */
 const COLS=puzzleTier.cols,ROWS=puzzleTier.rows,TOTAL_TILES=COLS*ROWS;
 const puzzleEl=document.getElementById("puzzle"),polaroid=document.getElementById("polaroid"),
 captionEl=document.getElementById("caption"),movesEl=document.getElementById("moves"),
 hintImg=document.getElementById("hintImg"),hintBtn=document.getElementById("hintBtn"),
 tierBanner=document.getElementById("tierBanner");
 
+puzzleEl.style.aspectRatio=`${COLS} / ${ROWS}`;
 puzzleEl.style.gridTemplateColumns=`repeat(${COLS},1fr)`;
 puzzleEl.style.gridTemplateRows=`repeat(${ROWS},1fr)`;
 tierBanner.textContent=puzzleTier.msg;
 
 let order=[],selected=null,moves=0,imgUrl="",solved=false;
-const SOLVED_KEY="solved-"+dayKey;
+const SOLVED_KEY=`solved-v2-${dayKey}-${TOTAL_TILES}`;
 
-function squareImage(src){
+// Κόβει με cover στην αναλογία COLS / ROWS ώστε κάθε κομμάτι να έχει το ίδιο μέγεθος & αναλογία
+function cropToRatio(src,ratio){
   return new Promise(res=>{
     const im=new Image();
+    im.crossOrigin="anonymous";
     im.onload=()=>{
       try{
-        const s=Math.min(im.width,im.height),c=document.createElement("canvas");
-        c.width=c.height=720;
-        c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,720,720);
+        const targetW=900,targetH=Math.round(targetW/ratio);
+        const imRatio=im.width/im.height;
+        let sx=0,sy=0,sw=im.width,sh=im.height;
+        if(imRatio>ratio){sw=im.height*ratio;sx=(im.width-sw)/2}
+        else{sh=im.width/ratio;sy=(im.height-sh)/2}
+        const c=document.createElement("canvas");
+        c.width=targetW;c.height=targetH;
+        c.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,targetW,targetH);
         res(c.toDataURL("image/jpeg",.9));
       }catch(e){res(src)}
     };
@@ -256,9 +264,13 @@ function squareImage(src){
 
 function shuffled(){
   const a=[...Array(TOTAL_TILES).keys()];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(seeded(totalDays*31+TOTAL_TILES*13+i)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-  if(a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(seeded(totalDays*31+TOTAL_TILES*17+i)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(isSolvedOrder(a))[a[0],a[1]]=[a[1],a[0]];
   return a;
+}
+
+function isSolvedOrder(arr){
+  return Array.isArray(arr) && arr.length===TOTAL_TILES && arr.every((v,i)=>v===i);
 }
 
 function render(animIdx=[]){
@@ -285,17 +297,20 @@ function tap(pos){
   const a=[selected,pos];selected=null;moves++;
   movesEl.textContent="Κινήσεις: "+moves;
   render(a);
-  if(order.every((v,i)=>v===i))win(false);
+  if(isSolvedOrder(order))win(false);
 }
 
 function win(instant){
   solved=true;
-  if(!instant)notify(`🧩 Έλυσε το παζλ των ${TOTAL_TILES} κομματιών σε ${moves} κινήσεις! 🎉`);
+  if(!instant){
+    try{localStorage.setItem(SOLVED_KEY,"1")}catch(e){}
+    notify(`🧩 Έλυσε το παζλ των ${TOTAL_TILES} κομματιών σε ${moves} κινήσεις! 🎉`);
+  }
   puzzleEl.style.backgroundImage=`url("${imgUrl}")`;
   puzzleEl.classList.add("solved");
   captionEl.textContent="Η ανάμνησή μας για σήμερα ⭐️";
   document.querySelector(".toolbar").style.display="none";
-  if(!instant){polaroid.classList.add("solved");confetti();localStorage.setItem(SOLVED_KEY,"1")}
+  if(!instant){polaroid.classList.add("solved");confetti()}
 }
 
 function confetti(){
@@ -317,10 +332,17 @@ async function loadDailyPuzzle(){
   try{
     const photos=await (await fetch(`photos.json?v=${new Date().toDateString()}`)).json();
     if(!photos||!photos.length)return;
-    imgUrl=await squareImage(`photos/${pickPhoto(photos)}`);
+    const rawSrc=`photos/${pickPhoto(photos)}`;
+    imgUrl=await cropToRatio(rawSrc,COLS/ROWS);
     hintImg.style.backgroundImage=`url("${imgUrl}")`;
-    if(localStorage.getItem(SOLVED_KEY)){order=[...Array(TOTAL_TILES).keys()];render();win(true)}
-    else{order=shuffled();render()}
+    if(localStorage.getItem(SOLVED_KEY)){
+      order=[...Array(TOTAL_TILES).keys()];
+      render();
+      win(true);
+    }else{
+      order=shuffled();
+      render();
+    }
   }catch(e){console.error("Σφάλμα φόρτωσης:",e)}
 }
 loadDailyPuzzle();
