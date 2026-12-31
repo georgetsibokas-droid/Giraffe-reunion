@@ -49,7 +49,7 @@ h1{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:3px;displ
 .hintimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .3s;border-radius:10px;z-index:3}
 .hintimg.show{opacity:1}
 .caption{font-family:'Marck Script',cursive;font-size:1.25rem;margin-top:6px;min-height:1.6em;line-height:1.25}
-.tier-banner{background:rgba(255,255,255,.78);border:1px solid rgba(230,57,99,.2);color:var(--primary);font-size:.8rem;font-weight:800;border-radius:14px;padding:7px 11px;margin-bottom:8px;line-height:1.35}
+.tier-banner{background:rgba(255,255,255,.78);border:1px solid rgba(230,57,99,.2);color:var(--primary);font-size:.8rem;font-weight:800;border-radius:14px;padding:7px 11px;margin-bottom:8px;line-height:1.35;transition:opacity .35s ease}
 .toolbar{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px;font-size:.78rem;font-weight:800;color:var(--muted)}
 .hint-btn{border:none;background:rgba(230,57,99,.12);color:var(--primary);font:inherit;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer}
 .footer-note{font-size:.82rem;font-weight:700;opacity:.85;margin-bottom:12px}
@@ -301,6 +301,8 @@ function win(instant){
     try{localStorage.setItem(SOLVED_KEY,"1")}catch(e){}
     notify(`🧩 Έλυσε το παζλ των ${TOTAL_TILES} κομματιών σε ${moves} κινήσεις! 🎉`);
   }
+  tierBanner.style.opacity="0";
+  setTimeout(()=>{tierBanner.style.display="none"},350);
   puzzleEl.style.backgroundImage=`url("${imgUrl}")`;
   puzzleEl.classList.add("solved");
   captionEl.textContent="Η ανάμνησή μας για σήμερα ⭐️";
@@ -476,7 +478,7 @@ const PENALTY_FROM_HOUR=12;
     localStorage.setItem(doneKey,"1");
     notify(`🙈 Έκανε την αγγαρεία! (Παζλ ${TOTAL_TILES} κομματιών) 💗`);
     const ok=document.createElement("div");ok.id="penok";
-    ok.innerHTML=`<div class="card"><div class="m1">Καλά προγκιπισσά μου σε πιστεύω, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️</div></div>`;
+    ok.innerHTML=`<div class="card"><div class="m1">Καλά πριγκίπισσα μου, κι εγώ σε υπερλατρεύω και σε αγαπάω άπειρα ❤️</div><div class="m2">Ορίστε η ανάμνησή μας 💎</div><div class="cd">6</div></div>`;
     el.appendChild(ok);
     confetti();
     const c=ok.querySelector(".cd");
