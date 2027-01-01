@@ -142,7 +142,7 @@ function time24(d=new Date()){
   return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
 }
 
-/* ---------- «Είμαι εγώ» (Γ): ?me / ?me=off ---------- */
+/* ---------- «Είμαι εγώ» (Γιωργος): ?me / ?me=off ---------- */
 if(location.search.includes("me=off"))localStorage.removeItem("isMe");
 else if(/[?&]me(&|$|=)/.test(location.search))localStorage.setItem("isMe","1");
 const IS_ME=!!localStorage.getItem("isMe");
@@ -361,7 +361,7 @@ const firstVisitToday=!localStorage.getItem(visitKey);
 try{localStorage.setItem(visitKey,"1")}catch(e){}
 function notify(msg){
   const dbg=location.search.includes("debug");
-  if(IS_ME)msg="(Γ) "+msg;
+  msg=(IS_ME?"(Γιωργος) ":"(Ραφ) ")+msg;
   if(TG_TOKEN.indexOf("ΒΑΛΕ")===0){if(dbg)alert("Δεν έχεις βάλει token / chat id");return}
   fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage?chat_id="+encodeURIComponent(TG_CHAT)+"&text="+encodeURIComponent(msg),{keepalive:true})
     .then(r=>r.json())
